@@ -1,0 +1,789 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>মোবারক গ্যাজেট শপ | Mobarak Gadget Shop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6fb; --surface:#ffffff; --surface2:#eef1f8; --ink:#131a2a; --muted:#5d6a82;
+  --line:#dde3ef; --navy:#0b1633; --navy2:#122152; --accent:#ff6a00; --accent2:#00b894;
+  --price:#e63e00; --shadow:0 6px 24px rgba(11,22,51,.10); --radius:14px;
+}
+html[data-theme="dark"]{
+  --bg:#0a0f1e; --surface:#131b31; --surface2:#1a2440; --ink:#eef2fc; --muted:#9aa8c4;
+  --line:#263355; --navy:#070d20; --navy2:#0e1836; --shadow:0 6px 24px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Hind Siliguri","Poppins",system-ui,sans-serif;background:var(--bg);color:var(--ink);
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:36px}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 14px}
+/* top bar */
+.topbar{background:var(--navy);color:#cdd8f5;font-size:.86rem}
+.topbar .wrap{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:space-between;padding-top:7px;padding-bottom:7px}
+.topbar a{text-decoration:none;color:#fff;font-weight:600}
+.topbar .tb-left{display:flex;flex-wrap:wrap;gap:4px 16px}
+.tb-btns{display:flex;gap:8px}
+.tb-btns button{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);
+  border-radius:999px;padding:4px 14px;font-weight:600;min-height:32px}
+/* header */
+header.site{background:var(--surface);box-shadow:var(--shadow);position:sticky;top:0;z-index:40}
+.head{display:flex;align-items:center;gap:14px;padding:12px 0}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0}
+.logo-mark{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-size:24px;color:#fff;
+  background:linear-gradient(135deg,var(--accent),#ffb300)}
+.logo b{font-size:1.22rem;line-height:1.15;display:block}
+.logo small{color:var(--muted);font-size:.78rem;letter-spacing:.04em}
+.search{flex:1;display:flex;background:var(--surface2);border:2px solid var(--line);border-radius:999px;overflow:hidden}
+.search input{flex:1;border:0;background:transparent;padding:10px 16px;outline:none;min-width:0}
+.search button{border:0;background:var(--accent);color:#fff;padding:0 22px;font-weight:700}
+.cart-btn{position:relative;border:0;background:var(--navy2);color:#fff;border-radius:999px;
+  padding:10px 18px;font-weight:700;display:flex;gap:8px;align-items:center;flex-shrink:0}
+html[data-theme="dark"] .cart-btn{background:var(--accent)}
+.cart-count{background:var(--accent);color:#fff;border-radius:999px;min-width:24px;height:24px;
+  display:grid;place-items:center;font-size:.85rem;padding:0 6px}
+html[data-theme="dark"] .cart-count{background:#fff;color:var(--accent)}
+/* category nav */
+.catnav{background:var(--navy2)}
+.catnav .wrap{display:flex;flex-wrap:wrap;gap:2px 4px;padding-top:6px;padding-bottom:6px}
+.catnav a{color:#dbe5ff;text-decoration:none;font-weight:600;padding:8px 13px;border-radius:9px;min-height:36px;display:inline-flex;align-items:center}
+.catnav a:hover{background:rgba(255,255,255,.14);color:#fff}
+/* hero */
+.hero{margin:16px auto 4px;border-radius:20px;overflow:hidden;position:relative;color:#fff;box-shadow:var(--shadow)}
+.slide{display:none;padding:38px 34px 52px;min-height:230px;align-items:center;justify-content:space-between;gap:20px}
+.slide.on{display:flex}
+.slide h1{margin:0 0 8px;font-size:clamp(1.7rem,4.5vw,2.7rem);line-height:1.2;font-weight:700}
+.slide p{margin:0 0 18px;opacity:.92;font-size:1.05rem;max-width:520px}
+.slide .cta{background:#fff;color:#131a2a;border:0;border-radius:999px;padding:11px 26px;font-weight:700}
+.slide .big{font-size:clamp(80px,16vw,150px);line-height:1;filter:drop-shadow(0 14px 24px rgba(0,0,0,.35))}
+.dots{display:flex;gap:8px;justify-content:center;padding:0 0 14px;margin-top:-34px;position:relative;z-index:2}
+.dots button{width:12px;height:12px;min-height:12px;border-radius:999px;border:0;background:rgba(255,255,255,.45);padding:0}
+.dots button.on{background:#fff;width:30px}
+/* trust strip */
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px auto 2px}
+.trust div{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px;text-align:center}
+.trust .ic{font-size:26px}
+.trust b{display:block;margin-top:4px}
+.trust span{color:var(--muted);font-size:.88rem}
+/* sections + products */
+section.cat{padding:26px 0 4px;scroll-margin-top:150px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px}
+.sec-head h2{margin:0;font-size:1.45rem}
+.sec-head h2 .bar{display:inline-block;width:6px;height:24px;border-radius:3px;background:var(--accent);margin-right:10px;vertical-align:-4px}
+.sec-head span{color:var(--muted);font-size:.92rem}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.thumb{position:relative;aspect-ratio:1;display:grid;place-items:center;font-size:66px;cursor:pointer;border:0;width:100%}
+.off{position:absolute;top:9px;left:9px;background:var(--accent);color:#fff;font-size:.78rem;font-weight:700;
+  padding:3px 9px;border-radius:999px}
+.card-body{padding:11px 12px 13px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card-body h3{margin:0;font-size:.98rem;line-height:1.35;font-weight:600;cursor:pointer}
+.meta{color:var(--muted);font-size:.82rem}
+.meta .star{color:#f5a623}
+.prices{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.price{color:var(--price);font-weight:700;font-size:1.18rem}
+.old{color:var(--muted);text-decoration:line-through;font-size:.9rem}
+.card-actions{display:flex;gap:8px;margin-top:9px}
+.btn{border:0;border-radius:10px;padding:9px 14px;font-weight:700}
+.btn-add{flex:1;background:var(--surface2);color:var(--ink);border:1.5px solid var(--line)}
+.btn-buy{flex:1;background:var(--accent);color:#fff}
+.no-result{text-align:center;color:var(--muted);padding:40px 0;font-size:1.05rem;display:none}
+/* tracking */
+.track{margin:34px auto 8px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:var(--shadow)}
+.track h2{margin:0 0 6px;font-size:1.45rem}
+.track p.sub{margin:0 0 18px;color:var(--muted)}
+.track-form{display:flex;flex-wrap:wrap;gap:10px}
+.track-form input{flex:1;min-width:180px;padding:12px 15px;border:1.5px solid var(--line);border-radius:11px;background:var(--bg);outline:none}
+.track-form button{background:var(--navy2);color:#fff;border:0;border-radius:11px;padding:12px 28px;font-weight:700}
+html[data-theme="dark"] .track-form button{background:var(--accent)}
+.track-out{margin-top:18px}
+.track-err{color:#d92d20;font-weight:600}
+.steps{display:flex;gap:0;margin:20px 0 8px}
+.step{flex:1;text-align:center;position:relative;padding-top:34px;font-size:.9rem;color:var(--muted)}
+.step::before{content:"";position:absolute;top:11px;left:50%;transform:translateX(-50%);width:22px;height:22px;
+  border-radius:50%;background:var(--surface2);border:3px solid var(--line);z-index:2}
+.step::after{content:"";position:absolute;top:20px;left:-50%;width:100%;height:4px;background:var(--line)}
+.step:first-child::after{display:none}
+.step.done{color:var(--ink);font-weight:600}
+.step.done::before{background:var(--accent2);border-color:var(--accent2)}
+.step.done::after{background:var(--accent2)}
+.track-info{background:var(--surface2);border-radius:12px;padding:14px 16px;line-height:1.7}
+/* footer */
+footer{background:var(--navy);color:#c4d2f2;margin-top:44px}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:26px;padding:38px 0 26px}
+footer h3{color:#fff;margin:0 0 12px;font-size:1.1rem}
+footer a{color:#c4d2f2;text-decoration:none;display:block;padding:5px 0}
+footer p{margin:5px 0;line-height:1.65}
+.copy{border-top:1px solid rgba(255,255,255,.14);padding:15px 0;text-align:center;font-size:.9rem}
+/* drawer / modal */
+.overlay{position:fixed;inset:0;background:rgba(5,10,25,.55);z-index:60;opacity:0;pointer-events:none;transition:opacity .2s}
+.overlay.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100dvh;width:min(430px,100vw);background:var(--surface);z-index:70;
+  display:none;flex-direction:column;box-shadow:var(--shadow)}
+.drawer.on{display:flex;animation:drawerIn .25s ease}
+@keyframes drawerIn{from{transform:translateX(105%)}to{transform:none}}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--line)}
+.drawer-head h2{margin:0;font-size:1.25rem}
+.x{border:0;background:var(--surface2);border-radius:50%;width:38px;height:38px;font-size:18px}
+.drawer-body{flex:1;overflow-y:auto;padding:16px 18px}
+.drawer-foot{border-top:1px solid var(--line);padding:16px 18px calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.ci{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.ci .th{width:64px;height:64px;border-radius:12px;display:grid;place-items:center;font-size:32px;flex-shrink:0}
+.ci h4{margin:0 0 2px;font-size:.96rem;line-height:1.35}
+.ci .sub{color:var(--muted);font-size:.85rem}
+.qty{display:inline-flex;align-items:center;gap:2px;border:1.5px solid var(--line);border-radius:999px;margin-top:7px}
+.qty button{border:0;background:transparent;width:36px;height:36px;font-size:18px;font-weight:700}
+.qty b{min-width:28px;text-align:center}
+.ci-right{margin-left:auto;text-align:right;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end}
+.ci-right .p{font-weight:700;color:var(--price)}
+.rm{border:0;background:transparent;color:#d92d20;font-size:.88rem;padding:4px}
+.empty{text-align:center;color:var(--muted);padding:44px 10px;font-size:1.02rem}
+.empty .ic{font-size:54px;display:block;margin-bottom:10px}
+.tot-row{display:flex;justify-content:space-between;padding:5px 0}
+.tot-row.grand{font-size:1.18rem;font-weight:700;border-top:1.5px dashed var(--line);margin-top:8px;padding-top:11px}
+.free{color:var(--accent2);font-weight:700}
+.field{margin-bottom:13px}
+.field label{display:block;font-weight:600;margin-bottom:6px}
+.field input,.field textarea,.field select{width:100%;padding:12px 14px;border:1.5px solid var(--line);
+  border-radius:11px;background:var(--bg);outline:none}
+.field textarea{min-height:74px;resize:vertical}
+.field label.pay-opt{display:flex;gap:11px;align-items:flex-start;border:1.5px solid var(--line);
+  border-radius:12px;padding:13px 14px;margin-bottom:10px;cursor:pointer;background:var(--bg);font-weight:400}
+.pay-opt input{width:20px;height:20px;margin-top:2px;flex-shrink:0;accent-color:var(--accent)}
+.pay-opt.bkash input{accent-color:#e2136e}
+.pay-opt.nagad input{accent-color:#ee4023}
+.pay-opt.sel{border-color:var(--accent);box-shadow:0 0 0 3px rgba(255,106,0,.18)}
+.pay-opt.bkash.sel{border-color:#e2136e;box-shadow:0 0 0 3px rgba(226,19,110,.18)}
+.pay-opt.nagad.sel{border-color:#ee4023;box-shadow:0 0 0 3px rgba(238,64,35,.18)}
+.pay-opt b{display:block;font-size:1.02rem}
+.pay-opt small{color:var(--muted)}
+.bkash-badge{background:#e2136e;color:#fff;border-radius:7px;padding:2px 10px;font-weight:700;margin-right:4px}
+.nagad-badge{background:#ee4023;color:#fff;border-radius:7px;padding:2px 10px;font-weight:700;margin-right:4px}
+.bkash-box{border:1.5px dashed #e2136e;border-radius:12px;padding:14px;margin:-2px 0 13px;background:rgba(226,19,110,.06)}
+.nagad-box{border:1.5px dashed #ee4023;border-radius:12px;padding:14px;margin:-2px 0 13px;background:rgba(238,64,35,.06)}
+.bkash-box p,.nagad-box p{margin:0 0 10px}
+.bkash-num,.nagad-num{font-size:1.4rem;font-weight:800;letter-spacing:.05em}
+.copy-btn{border:1.5px solid #e2136e;color:#e2136e;background:transparent;border-radius:999px;
+  padding:5px 16px;font-weight:700;margin-left:8px;vertical-align:3px}
+.copy-btn.nagad{border-color:#ee4023;color:#ee4023}
+.big-btn{width:100%;border:0;border-radius:12px;padding:14px;font-weight:700;font-size:1.05rem;background:var(--accent);color:#fff}
+.big-btn.green{background:#1faa55}
+.big-btn.navy{background:var(--navy2)}
+html[data-theme="dark"] .big-btn.navy{background:var(--surface2);color:var(--ink)}
+.big-btn.ghost{background:var(--surface2);color:var(--ink)}
+.btn-stack{display:grid;gap:10px;margin-top:12px}
+.success{text-align:center;padding:14px 4px}
+.success .tick{width:78px;height:78px;border-radius:50%;background:#e6f7ef;color:#128a43;font-size:42px;
+  display:grid;place-items:center;margin:0 auto 14px}
+html[data-theme="dark"] .success .tick{background:#123626;color:#4ade80}
+.invoice{font-size:1.5rem;font-weight:800;letter-spacing:.06em;background:var(--surface2);
+  border:1.5px dashed var(--accent);border-radius:12px;padding:13px;margin:14px 0}
+.modal{position:fixed;inset:0;z-index:80;display:none;place-items:center;padding:14px}
+.modal.on{display:grid}
+.modal-card{background:var(--surface);border-radius:20px;max-width:640px;width:100%;max-height:92dvh;overflow-y:auto;
+  position:relative;box-shadow:var(--shadow);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.qv{display:grid;grid-template-columns:1fr 1.1fr}
+.qv .th{min-height:280px;display:grid;place-items:center;font-size:120px;position:relative}
+.qv-body{padding:22px}
+.qv-body h2{margin:0 0 6px;font-size:1.35rem;line-height:1.35}
+.qv .x{position:absolute;top:12px;right:12px;z-index:3}
+.swatches{display:flex;gap:10px;margin:8px 0 4px}
+.sw{width:40px;height:40px;border-radius:50%;border:3px solid var(--line);padding:0}
+.sw.on{border-color:var(--accent);box-shadow:0 0 0 3px rgba(255,106,0,.3)}
+.lbl{font-weight:600;margin-top:16px}
+.toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  transform:translate(-50%,80px);background:var(--navy2);color:#fff;padding:13px 24px;border-radius:999px;
+  z-index:90;font-weight:600;transition:transform .25s;box-shadow:var(--shadow);max-width:92vw;text-align:center}
+.toast.on{transform:translate(-50%,0)}
+.wa-float{position:fixed;right:16px;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;
+  font-size:28px;text-decoration:none;box-shadow:var(--shadow);z-index:50}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:720px){
+  .head{flex-wrap:wrap}
+  .search{order:3;flex-basis:100%}
+  .cart-btn{margin-left:auto}
+  .grid{grid-template-columns:repeat(2,1fr);gap:11px}
+  .trust{grid-template-columns:repeat(2,1fr)}
+  .foot{grid-template-columns:1fr}
+  .slide{padding:28px 22px;min-height:210px}
+  .slide .big{font-size:74px}
+  .qv{grid-template-columns:1fr}
+  .qv .th{min-height:210px;font-size:96px}
+  section.cat{scroll-margin-top:190px}
+  .step{font-size:.78rem}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="tb-left">
+      <span data-t="welcome">স্বাগতম মোবারক গ্যাজেট শপে</span>
+      <a href="tel:+966572403022">📞 +966 572403022</a>
+    </div>
+    <div class="tb-btns">
+      <button id="langBtn" type="button">EN</button>
+      <button id="themeBtn" type="button" aria-label="Dark mode">🌙</button>
+    </div>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap head">
+    <a class="logo" href="#">
+      <span class="logo-mark">🎧</span>
+      <span><b data-t="shopName">মোবারক গ্যাজেট শপ</b><small>MOBARAK GADGET SHOP · JEDDAH</small></span>
+    </a>
+    <form class="search" id="searchForm">
+      <input id="searchInput" type="search" data-tph="searchPh" placeholder="গ্যাজেট খুঁজুন… যেমন: ইয়ারবাড, স্মার্ট ওয়াচ" aria-label="Search">
+      <button type="submit" data-t="search">খুঁজুন</button>
+    </form>
+    <button class="cart-btn" id="cartOpen" type="button">🛒 <span data-t="cart">কার্ট</span>
+      <span class="cart-count" id="cartCount">0</span></button>
+  </div>
+  <nav class="catnav"><div class="wrap" id="catNav"></div></nav>
+</header>
+
+<main class="wrap">
+  <div class="hero" id="hero"></div>
+
+  <div class="trust">
+    <div><span class="ic">🚚</span><b data-t="t1">সারাদেশে ডেলিভারি</b><span data-t="t1s">দ্রুত ও নিরাপদ পাঠানো</span></div>
+    <div><span class="ic">💵</span><b data-t="t2">ক্যাশ অন ডেলিভারি</b><span data-t="t2s">পণ্য হাতে পেয়ে টাকা দিন</span></div>
+    <div><span class="ic">✅</span><b data-t="t3">অরিজিনাল গ্যাজেট</b><span data-t="t3s">যাচাই করা মানসম্মত পণ্য</span></div>
+    <div><span class="ic">💬</span><b data-t="t4">হোয়াটসঅ্যাপ সাপোর্ট</b><span>+966 572403022</span></div>
+  </div>
+
+  <div id="sections"></div>
+  <p class="no-result" id="noResult" data-t="noResult">দুঃখিত, এই নামে কোনো পণ্য পাওয়া যায়নি। অন্য নামে খুঁজে দেখুন।</p>
+
+  <section class="track" id="tracking">
+    <h2>📦 <span data-t="trackTitle">অর্ডার ট্র্যাকিং</span></h2>
+    <p class="sub" data-t="trackSub">ইনভয়েস নম্বর ও মোবাইল নম্বর দিয়ে আপনার অর্ডারের অবস্থা দেখুন।</p>
+    <form class="track-form" id="trackForm">
+      <input id="trackInvoice" data-tph="trackInvPh" placeholder="ইনভয়েস নম্বর (যেমন MG-123456)" autocomplete="off">
+      <input id="trackMobile" data-tph="trackMobPh" placeholder="মোবাইল নম্বর" inputmode="tel" autocomplete="off">
+      <button type="submit" data-t="trackBtn">ট্র্যাক করুন</button>
+    </form>
+    <div class="track-out" id="trackOut"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <h3 data-t="shopName">মোবারক গ্যাজেট শপ</h3>
+      <p data-t="footAbout">ইয়ারবাড, স্মার্ট ওয়াচ, চার্জার, পাওয়ার ব্যাংকসহ সব ধরনের গ্যাজেট সাশ্রয়ী দামে।</p>
+      <p><span data-t="owner">মালিক</span>: Mohammad Mobarak · Jeddah, Saudi Arabia</p>
+    </div>
+    <div>
+      <h3 data-t="categories">ক্যাটাগরি</h3>
+      <div id="footCats"></div>
+    </div>
+    <div>
+      <h3 data-t="contact">যোগাযোগ</h3>
+      <a href="tel:+966572403022">📞 +966 572403022</a>
+      <a href="https://wa.me/966572403022" target="_blank" rel="noopener">💬 WhatsApp</a>
+      <a href="#tracking">📦 <span data-t="trackTitle">অর্ডার ট্র্যাকিং</span></a>
+    </div>
+  </div>
+  <div class="copy">© <span id="year"></span> <span data-t="shopName">মোবারক গ্যাজেট শপ</span> · Mobarak Gadget Shop</div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/966572403022" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+
+<div class="overlay" id="overlay"></div>
+
+<aside class="drawer" id="drawer" aria-label="Cart">
+  <div class="drawer-head">
+    <h2 id="drawerTitle">🛒 কার্ট</h2>
+    <button class="x" id="drawerClose" type="button" aria-label="Close">✕</button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-foot" id="drawerFoot"></div>
+</aside>
+
+<div class="modal" id="qvModal">
+  <div class="modal-card qv" id="qvCard"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+var CATS=[
+ {id:"audio",bn:"ইয়ারবাড / হেডফোন",en:"Earbuds / Headphones",ic:"🎧"},
+ {id:"watch",bn:"স্মার্ট ওয়াচ",en:"Smart Watch",ic:"⌚"},
+ {id:"charge",bn:"চার্জার / কেবল",en:"Charger / Cable",ic:"🔌"},
+ {id:"power",bn:"পাওয়ার ব্যাংক",en:"Power Bank",ic:"🔋"},
+ {id:"access",bn:"মোবাইল এক্সেসরিজ",en:"Mobile Accessories",ic:"📱"},
+ {id:"new",bn:"নতুন এসেছে",en:"New Arrivals",ic:"✨"}
+];
+function P(id,cat,bn,en,price,old,emoji,g,rating,sold){return{id:id,cat:cat,bn:bn,en:en,price:price,old:old,emoji:emoji,g:g,rating:rating,sold:sold}}
+var PRODUCTS=[
+ P(1,"audio","ওয়্যারলেস ইয়ারবাড প্রো (ENC, ৩৬ ঘণ্টা ব্যাটারি)","Wireless Earbuds Pro (ENC, 36h Battery)",1290,1990,"🎧",["#6a5cff","#00c2ff"],4.8,1240),
+ P(2,"audio","ব্লুটুথ নেকব্যান্ড (৬০ ঘণ্টা প্লেটাইম)","Bluetooth Neckband (60h Playtime)",890,1450,"🎵",["#ff6a00","#ffb300"],4.6,860),
+ P(3,"audio","ওভার-ইয়ার হেডফোন (ডিপ বেস)","Over-Ear Headphones (Deep Bass)",1850,2790,"🎧",["#0f2027","#2c5364"],4.7,540),
+ P(4,"audio","গেমিং ইয়ারবাড (লো ল্যাটেন্সি, RGB)","Gaming Earbuds (Low Latency, RGB)",1590,2490,"🎮",["#7b2ff7","#f107a3"],4.9,980),
+ P(5,"audio","মিনি ওয়্যারলেস স্পিকার (ওয়াটারপ্রুফ)","Mini Wireless Speaker (Waterproof)",1150,1750,"🔊",["#11998e","#38ef7d"],4.5,720),
+ P(6,"audio","টাইপ-সি ওয়্যার্ড ইয়ারফোন (HD সাউন্ড)","Type-C Wired Earphones (HD Sound)",450,750,"🎶",["#fc4a1a","#f7b733"],4.4,2100),
+ P(7,"watch","স্মার্ট ওয়াচ AMOLED (কলিং সুবিধা)","Smart Watch AMOLED (BT Calling)",2490,3990,"⌚",["#141e30","#35577d"],4.8,1530),
+ P(8,"watch","স্পোর্টস স্মার্ট ওয়াচ (হার্ট রেট + SpO2)","Sports Smart Watch (Heart Rate + SpO2)",1790,2790,"⌚",["#cb2d3e","#ef473a"],4.6,890),
+ P(9,"watch","মেটাল স্ট্র্যাপ স্মার্ট ওয়াচ প্রিমিয়াম","Premium Metal Strap Smart Watch",3290,4990,"⌚",["#232526","#6d6d6d"],4.9,460),
+ P(10,"watch","বাচ্চাদের GPS স্মার্ট ওয়াচ","Kids GPS Smart Watch",1450,2200,"🧒",["#ff9966","#ff5e62"],4.5,610),
+ P(11,"watch","ফিটনেস ব্যান্ড (স্লিপ ট্র্যাকিং)","Fitness Band (Sleep Tracking)",990,1590,"💪",["#00b09b","#96c93d"],4.4,1320),
+ P(12,"watch","স্মার্ট ওয়াচ স্ট্র্যাপ (সিলিকন, সব রঙ)","Smart Watch Strap (Silicon, All Colors)",290,490,"🎨",["#8e2de2","#ff6a00"],4.3,2400),
+ P(13,"charge","৬৫W ফাস্ট চার্জার (GaN, টাইপ-সি)","65W Fast Charger (GaN, Type-C)",1350,2100,"⚡",["#f7971e","#ffd200"],4.8,1760),
+ P(14,"charge","২৫W PD চার্জার + কেবল কম্বো","25W PD Charger + Cable Combo",790,1250,"🔌",["#2193b0","#6dd5ed"],4.7,2210),
+ P(15,"charge","ব্রেইডেড টাইপ-সি কেবল (১.৫ মিটার)","Braided Type-C Cable (1.5m)",320,550,"🔗",["#434343","#8a8a8a"],4.6,3400),
+ P(16,"charge","ম্যাগনেটিক ওয়্যারলেস চার্জার ১৫W","Magnetic Wireless Charger 15W",1190,1850,"🧲",["#355c7d","#6c9ab0"],4.5,680),
+ P(17,"charge","৩-ইন-১ মাল্টি চার্জিং কেবল","3-in-1 Multi Charging Cable",390,650,"🔌",["#56ab2f","#a8e063"],4.4,1980),
+ P(18,"charge","কার চার্জার (ডুয়াল USB, ফাস্ট)","Car Charger (Dual USB, Fast)",550,890,"🚗",["#1d4350","#a43931"],4.5,920),
+ P(19,"power","২০,০০০mAh পাওয়ার ব্যাংক (২২.৫W ফাস্ট)","20000mAh Power Bank (22.5W Fast)",1690,2590,"🔋",["#0f9b8e","#38ef7d"],4.8,2640),
+ P(20,"power","১০,০০০mAh স্লিম পাওয়ার ব্যাংক","10000mAh Slim Power Bank",1090,1690,"🔋",["#614385","#516395"],4.6,1870),
+ P(21,"power","৩০,০০০mAh পাওয়ার ব্যাংক (ডিজিটাল ডিসপ্লে)","30000mAh Power Bank (Digital Display)",2390,3490,"🔋",["#16222a","#3a6073"],4.7,1140),
+ P(22,"power","ম্যাগসেফ পাওয়ার ব্যাংক ৫০০০mAh","MagSafe Power Bank 5000mAh",1490,2290,"🧲",["#e96443","#904e95"],4.6,760),
+ P(23,"power","সোলার পাওয়ার ব্যাংক (LED টর্চসহ)","Solar Power Bank (with LED Torch)",1590,2450,"☀️",["#f2994a","#f2c94c"],4.4,530),
+ P(24,"power","মিনি পাওয়ার ব্যাংক (কী-রিং সাইজ)","Mini Power Bank (Keyring Size)",690,1090,"🔑",["#fc466b","#3f5efb"],4.3,1410),
+ P(25,"access","শকপ্রুফ মোবাইল কভার (সব মডেল)","Shockproof Mobile Cover (All Models)",350,600,"📱",["#485563","#29323c"],4.5,4200),
+ P(26,"access","টেম্পারড গ্লাস প্রোটেক্টর (9H)","Tempered Glass Protector (9H)",190,350,"🛡️",["#89f7fe","#66a6ff"],4.4,5600),
+ P(27,"access","মোবাইল হোল্ডার (ডেস্ক + কার)","Mobile Holder (Desk + Car)",420,720,"🧲",["#ff512f","#dd2476"],4.6,1690),
+ P(28,"access","সেলফি স্টিক ট্রাইপড (ব্লুটুথ রিমোট)","Selfie Stick Tripod (BT Remote)",650,1050,"🤳",["#7f00ff","#e100ff"],4.5,980),
+ P(29,"access","রিং লাইট ১০ ইঞ্চি (স্ট্যান্ডসহ)","Ring Light 10 inch (with Stand)",1250,1950,"💡",["#f6d365","#fda085"],4.7,840),
+ P(30,"access","৬৪GB মেমোরি কার্ড (Class 10)","64GB Memory Card (Class 10)",720,1100,"💾",["#134e5e","#71b280"],4.6,2050),
+ P(31,"new","মিনি ড্রোন ক্যামেরা (HD, ফোল্ডেবল)","Mini Drone Camera (HD, Foldable)",3490,5490,"🛸",["#0f2027","#2c5364"],4.7,390),
+ P(32,"new","পোর্টেবল মিনি ফ্যান (USB রিচার্জেবল)","Portable Mini Fan (USB Rechargeable)",590,950,"🌀",["#43cea2","#185a9d"],4.5,1730),
+ P(33,"new","ওয়্যারলেস মেকানিক্যাল কীবোর্ড RGB","Wireless Mechanical Keyboard RGB",2190,3290,"⌨️",["#232526","#414345"],4.8,620),
+ P(34,"new","ওয়্যারলেস গেমিং মাউস (সাইলেন্ট ক্লিক)","Wireless Gaming Mouse (Silent Click)",890,1390,"🖱️",["#8e0e00","#1f1c18"],4.6,1080),
+ P(35,"new","স্মার্ট LED ল্যাম্প (অ্যাপ কন্ট্রোল)","Smart LED Lamp (App Control)",990,1550,"💡",["#f7971e","#ff6a00"],4.5,710),
+ P(36,"new","ব্লুটুথ ট্র্যাকার (চাবি/ব্যাগ খুঁজুন)","Bluetooth Tracker (Find Keys/Bag)",490,790,"📍",["#00c6ff","#0072ff"],4.4,860)
+];
+var SLIDES=[
+ {g:"linear-gradient(120deg,#0b1633,#1d3a8f)",emoji:"🎧",
+  bnT:"গ্যাজেটে বড় ছাড়!",enT:"Big Gadget Sale!",
+  bnP:"ইয়ারবাড, স্মার্ট ওয়াচ ও পাওয়ার ব্যাংকে সর্বোচ্চ ৪৬% পর্যন্ত ছাড়। ক্যাশ অন ডেলিভারি সারাদেশে।",
+  enP:"Up to 46% off earbuds, smart watches and power banks. Cash on delivery nationwide.",
+  cat:"audio"},
+ {g:"linear-gradient(120deg,#3a0ca3,#f107a3)",emoji:"⌚",
+  bnT:"নতুন স্মার্ট ওয়াচ এসেছে",enT:"New Smart Watches Arrived",
+  bnP:"AMOLED ডিসপ্লে, ব্লুটুথ কলিং আর হার্ট-রেট ট্র্যাকিং — পছন্দের মডেলটি আজই অর্ডার করুন।",
+  enP:"AMOLED display, Bluetooth calling and heart-rate tracking — order your favourite model today.",
+  cat:"watch"},
+ {g:"linear-gradient(120deg,#065f46,#00b894)",emoji:"🔋",
+  bnT:"চার্জ শেষ? চিন্তা নেই!",enT:"Battery Low? No Worry!",
+  bnP:"২০,০০০mAh ফাস্ট পাওয়ার ব্যাংক ও ৬৫W GaN চার্জার এখন অফার দামে।",
+  enP:"20000mAh fast power banks and 65W GaN chargers now at offer prices.",
+  cat:"power"}
+];
+var T={
+ bn:{welcome:"স্বাগতম মোবারক গ্যাজেট শপে",shopName:"মোবারক গ্যাজেট শপ",searchPh:"গ্যাজেট খুঁজুন… যেমন: ইয়ারবাড, স্মার্ট ওয়াচ",
+  search:"খুঁজুন",cart:"কার্ট",t1:"সারাদেশে ডেলিভারি",t1s:"দ্রুত ও নিরাপদ পাঠানো",t2:"ক্যাশ অন ডেলিভারি",
+  t2s:"পণ্য হাতে পেয়ে টাকা দিন",t3:"অরিজিনাল গ্যাজেট",t3s:"যাচাই করা মানসম্মত পণ্য",t4:"হোয়াটসঅ্যাপ সাপোর্ট",
+  noResult:"দুঃখিত, এই নামে কোনো পণ্য পাওয়া যায়নি। অন্য নামে খুঁজে দেখুন।",
+  trackTitle:"অর্ডার ট্র্যাকিং",trackSub:"ইনভয়েস নম্বর ও মোবাইল নম্বর দিয়ে আপনার অর্ডারের অবস্থা দেখুন।",
+  trackInvPh:"ইনভয়েস নম্বর (যেমন MG-123456)",trackMobPh:"মোবাইল নম্বর",trackBtn:"ট্র্যাক করুন",
+  footAbout:"ইয়ারবাড, স্মার্ট ওয়াচ, চার্জার, পাওয়ার ব্যাংকসহ সব ধরনের গ্যাজেট সাশ্রয়ী দামে।",
+  owner:"মালিক",categories:"ক্যাটাগরি",contact:"যোগাযোগ",shopNow:"এখনই কিনুন",items:"টি পণ্য",
+  sold:"বিক্রি হয়েছে",addCart:"কার্টে যোগ",buyNow:"অর্ডার করুন",off:"ছাড়",added:"কার্টে যোগ হয়েছে ✅",
+  yourCart:"আপনার কার্ট",emptyCart:"কার্ট খালি। পছন্দের গ্যাজেট যোগ করুন।",subtotal:"সাবটোটাল",
+  delivery:"ডেলিভারি চার্জ",total:"সর্বমোট",free:"ফ্রি",checkout:"চেকআউট করুন",continueShop:"আরো কেনাকাটা করুন",
+  insideDhaka:"ঢাকার ভিতরে (৳৬০)",outsideDhaka:"ঢাকার বাইরে (৳১২০)",freeNote:"৳৩,০০০+ অর্ডারে ডেলিভারি ফ্রি!",
+  checkoutTitle:"চেকআউট",name:"আপনার নাম",namePh:"যেমন: মোঃ রহিম",mobile:"মোবাইল নম্বর",mobilePh:"01XXXXXXXXX",
+  address:"সম্পূর্ণ ঠিকানা",addressPh:"বাসা/হোল্ডিং, রোড, এলাকা, জেলা",area:"ডেলিভারি এলাকা",
+  placeOrder:"অর্ডার নিশ্চিত করুন",back:"← কার্টে ফিরুন",fillAll:"নাম, সঠিক মোবাইল নম্বর ও ঠিকানা দিন।",
+  orderDone:"অর্ডার সফল হয়েছে!",invoiceLbl:"আপনার ইনভয়েস নম্বর",keepInvoice:"এই নম্বরটি সংরক্ষণ করুন — ট্র্যাকিংয়ে লাগবে।",
+  sendWa:"হোয়াটসঅ্যাপে অর্ডার পাঠান",trackThis:"এই অর্ডার ট্র্যাক করুন",
+  colour:"রঙ বেছে নিন",qty:"পরিমাণ",remove:"মুছুন",cod:"ক্যাশ অন ডেলিভারি — পণ্য হাতে পেয়ে টাকা পরিশোধ করুন।",
+  notFound:"এই ইনভয়েস নম্বর ও মোবাইল নম্বরে কোনো অর্ডার পাওয়া যায়নি। নম্বর দুটি আবার যাচাই করুন।",
+  steps:["অর্ডার গৃহীত","প্রস্তুত হচ্ছে","পাঠানো হয়েছে","পৌঁছেছে"],
+  colours:["কালো","সাদা","নীল","লাল"],orderFor:"অর্ডার",date:"তারিখ",status:"অবস্থা",
+  payment:"পেমেন্ট পদ্ধতি",payCod:"ক্যাশ অন ডেলিভারি",payCodSub:"পণ্য হাতে পেয়ে ডেলিভারি ম্যানকে টাকা দিন",
+  payBkash:"বিকাশ সেন্ড মানি",payBkashSub:"আগে বিকাশে টাকা পাঠিয়ে TrxID দিন",
+  bkashSend:"নিচের বিকাশ নম্বরে সর্বমোট টাকা সেন্ড মানি করুন:",
+  bkashNote:"টাকা পাঠানোর পর বিকাশের মেসেজে পাওয়া Transaction ID (TrxID) নিচে লিখুন।",
+  trxId:"বিকাশ Transaction ID (TrxID)",trxPh:"যেমন: 9HX7K2LMNP",
+  trxRequired:"বিকাশে টাকা পাঠিয়ে Transaction ID (TrxID) লিখুন।",
+  copy:"কপি",copied:"বিকাশ নম্বর কপি হয়েছে ✅",
+  payNagad:"নগদ সেন্ড মানি",payNagadSub:"আগে নগদে টাকা পাঠিয়ে TrxID দিন",
+  nagadSend:"নিচের নগদ নম্বরে সর্বমোট টাকা সেন্ড মানি করুন:",
+  nagadNote:"টাকা পাঠানোর পর নগদের মেসেজে পাওয়া Transaction ID (TrxID) নিচে লিখুন।",
+  trxIdNagad:"নগদ Transaction ID (TrxID)",
+  trxRequiredNagad:"নগদে টাকা পাঠিয়ে Transaction ID (TrxID) লিখুন।",
+  copiedNagad:"নগদ নম্বর কপি হয়েছে ✅"},
+ en:{welcome:"Welcome to Mobarak Gadget Shop",shopName:"Mobarak Gadget Shop",searchPh:"Search gadgets… e.g. earbuds, smart watch",
+  search:"Search",cart:"Cart",t1:"Nationwide Delivery",t1s:"Fast and safe shipping",t2:"Cash on Delivery",
+  t2s:"Pay when you receive",t3:"Original Gadgets",t3s:"Checked, quality products",t4:"WhatsApp Support",
+  noResult:"Sorry, no product found with that name. Try another search.",
+  trackTitle:"Order Tracking",trackSub:"See your order status with your invoice number and mobile number.",
+  trackInvPh:"Invoice number (e.g. MG-123456)",trackMobPh:"Mobile number",trackBtn:"Track",
+  footAbout:"Earbuds, smart watches, chargers, power banks and all kinds of gadgets at fair prices.",
+  owner:"Owner",categories:"Categories",contact:"Contact",shopNow:"Shop Now",items:"products",
+  sold:"sold",addCart:"Add to Cart",buyNow:"Order Now",off:"OFF",added:"Added to cart ✅",
+  yourCart:"Your Cart",emptyCart:"Your cart is empty. Add your favourite gadget.",subtotal:"Subtotal",
+  delivery:"Delivery Charge",total:"Total",free:"FREE",checkout:"Checkout",continueShop:"Continue Shopping",
+  insideDhaka:"Inside Dhaka (৳60)",outsideDhaka:"Outside Dhaka (৳120)",freeNote:"Free delivery on orders ৳3,000+!",
+  checkoutTitle:"Checkout",name:"Your Name",namePh:"e.g. Md. Rahim",mobile:"Mobile Number",mobilePh:"01XXXXXXXXX",
+  address:"Full Address",addressPh:"House, road, area, district",area:"Delivery Area",
+  placeOrder:"Confirm Order",back:"← Back to Cart",fillAll:"Please enter name, a valid mobile number and address.",
+  orderDone:"Order placed successfully!",invoiceLbl:"Your invoice number",keepInvoice:"Save this number — you will need it for tracking.",
+  sendWa:"Send Order on WhatsApp",trackThis:"Track This Order",
+  colour:"Choose Colour",qty:"Quantity",remove:"Remove",cod:"Cash on Delivery — pay when you receive the product.",
+  notFound:"No order found for this invoice and mobile number. Please check both numbers.",
+  steps:["Order Received","Preparing","Shipped","Delivered"],
+  colours:["Black","White","Blue","Red"],orderFor:"Order",date:"Date",status:"Status",
+  payment:"Payment Method",payCod:"Cash on Delivery",payCodSub:"Pay the delivery man when you receive the product",
+  payBkash:"bKash Send Money",payBkashSub:"Send money by bKash first, then give the TrxID",
+  bkashSend:"Send the total amount to this bKash number:",
+  bkashNote:"After sending, enter the Transaction ID (TrxID) from the bKash confirmation message below.",
+  trxId:"bKash Transaction ID (TrxID)",trxPh:"e.g. 9HX7K2LMNP",
+  trxRequired:"Please send the money by bKash and enter the Transaction ID (TrxID).",
+  copy:"Copy",copied:"bKash number copied ✅",
+  payNagad:"Nagad Send Money",payNagadSub:"Send money by Nagad first, then give the TrxID",
+  nagadSend:"Send the total amount to this Nagad number:",
+  nagadNote:"After sending, enter the Transaction ID (TrxID) from the Nagad confirmation message below.",
+  trxIdNagad:"Nagad Transaction ID (TrxID)",
+  trxRequiredNagad:"Please send the money by Nagad and enter the Transaction ID (TrxID).",
+  copiedNagad:"Nagad number copied ✅"}
+};
+var BKASH_NUMBER="01XXXXXXXXX"; /* মালিক নিজের বিকাশ নম্বর বসাবেন / owner: replace with your bKash number */
+var NAGAD_NUMBER="01XXXXXXXXX"; /* মালিক নিজের নগদ নম্বর বসাবেন / owner: replace with your Nagad number */
+var lang="bn", cart=[], orders={}, drawerStep="cart", deliveryArea="inside", lastOrder=null, payMethod="cod";
+function t(k){return T[lang][k]}
+function payLabel(m){return m==="bkash"?t("payBkash"):m==="nagad"?t("payNagad"):t("payCod")}
+function trxLabel(m){return m==="nagad"?t("trxIdNagad"):t("trxId")}
+function pname(p){return lang==="bn"?p.bn:p.en}
+function money(n){return "৳"+n.toLocaleString("en-IN")}
+function byId(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+
+/* hero */
+var slideIdx=0, slideTimer=null;
+function renderHero(){
+  var h=byId("hero"), html="";
+  SLIDES.forEach(function(s,i){
+    html+='<div class="slide'+(i===slideIdx?" on":"")+'" style="background:'+s.g+'">'
+      +'<div><h1>'+esc(lang==="bn"?s.bnT:s.enT)+'</h1><p>'+esc(lang==="bn"?s.bnP:s.enP)+'</p>'
+      +'<button class="cta" type="button" data-goto="'+s.cat+'">'+t("shopNow")+' →</button></div>'
+      +'<div class="big">'+s.emoji+'</div></div>';
+  });
+  html+='<div class="dots">'+SLIDES.map(function(_,i){
+    return '<button type="button" data-slide="'+i+'" class="'+(i===slideIdx?"on":"")+'" aria-label="Slide '+(i+1)+'"></button>';
+  }).join("")+'</div>';
+  h.innerHTML=html;
+  h.querySelectorAll("[data-slide]").forEach(function(b){b.onclick=function(){slideIdx=+b.dataset.slide;renderHero();restartSlides()}});
+  h.querySelectorAll("[data-goto]").forEach(function(b){b.onclick=function(){
+    var el=byId("cat-"+b.dataset.goto); if(el)el.scrollIntoView({behavior:"smooth"});}});
+}
+function restartSlides(){clearInterval(slideTimer);
+  if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+    slideTimer=setInterval(function(){slideIdx=(slideIdx+1)%SLIDES.length;renderHero()},4500);}}
+
+/* nav + sections */
+function renderNav(){
+  byId("catNav").innerHTML=CATS.map(function(c){
+    return '<a href="#cat-'+c.id+'">'+c.ic+" "+esc(lang==="bn"?c.bn:c.en)+'</a>'}).join("")
+    +'<a href="#tracking">📦 '+t("trackTitle")+'</a>';
+  byId("footCats").innerHTML=CATS.map(function(c){
+    return '<a href="#cat-'+c.id+'">'+c.ic+" "+esc(lang==="bn"?c.bn:c.en)+'</a>'}).join("");
+}
+function cardHtml(p){
+  var off=Math.round((1-p.price/p.old)*100);
+  return '<article class="card" data-search="'+esc((p.bn+" "+p.en).toLowerCase())+'">'
+   +'<button class="thumb" type="button" data-qv="'+p.id+'" style="background:linear-gradient(140deg,'+p.g[0]+','+p.g[1]+')" aria-label="'+esc(pname(p))+'">'
+   +'<span class="off">-'+off+"% "+t("off")+'</span>'+p.emoji+'</button>'
+   +'<div class="card-body"><h3 data-qv="'+p.id+'">'+esc(pname(p))+'</h3>'
+   +'<div class="meta"><span class="star">★</span> '+p.rating+" · "+p.sold.toLocaleString("en-IN")+" "+t("sold")+'</div>'
+   +'<div class="prices"><span class="price">'+money(p.price)+'</span><span class="old">'+money(p.old)+'</span></div>'
+   +'<div class="card-actions"><button class="btn btn-add" type="button" data-add="'+p.id+'">'+t("addCart")+'</button>'
+   +'<button class="btn btn-buy" type="button" data-buy="'+p.id+'">'+t("buyNow")+'</button></div>'
+   +'</div></article>';
+}
+function renderSections(){
+  byId("sections").innerHTML=CATS.map(function(c){
+    var items=PRODUCTS.filter(function(p){return p.cat===c.id});
+    return '<section class="cat" id="cat-'+c.id+'"><div class="sec-head"><h2><span class="bar"></span>'
+      +c.ic+" "+esc(lang==="bn"?c.bn:c.en)+'</h2><span>'+items.length+" "+t("items")+'</span></div>'
+      +'<div class="grid">'+items.map(cardHtml).join("")+'</div></section>';
+  }).join("");
+  document.querySelectorAll("[data-add]").forEach(function(b){b.onclick=function(){addToCart(+b.dataset.add,0,1);toast(t("added"))}});
+  document.querySelectorAll("[data-buy]").forEach(function(b){b.onclick=function(){addToCart(+b.dataset.buy,0,1);openDrawer("cart")}});
+  document.querySelectorAll("[data-qv]").forEach(function(b){b.onclick=function(){openQV(+b.dataset.qv)}});
+  applySearch();
+}
+/* search */
+function applySearch(){
+  var q=byId("searchInput").value.trim().toLowerCase(), any=false;
+  document.querySelectorAll("section.cat").forEach(function(sec){
+    var visible=0;
+    sec.querySelectorAll(".card").forEach(function(card){
+      var show=!q||card.dataset.search.indexOf(q)>-1;
+      card.style.display=show?"":"none"; if(show)visible++;
+    });
+    sec.style.display=visible?"":"none"; if(visible)any=true;
+  });
+  byId("noResult").style.display=any?"none":"block";
+}
+byId("searchInput").addEventListener("input",applySearch);
+byId("searchForm").addEventListener("submit",function(e){e.preventDefault();applySearch();
+  var first=document.querySelector("section.cat:not([style*='none'])");
+  if(first)first.scrollIntoView({behavior:"smooth"});});
+
+/* cart */
+function addToCart(id,colour,qty){
+  var found=cart.filter(function(c){return c.id===id&&c.colour===colour})[0];
+  if(found)found.qty+=qty; else cart.push({id:id,colour:colour,qty:qty});
+  updateCartCount();
+}
+function cartCount(){return cart.reduce(function(s,c){return s+c.qty},0)}
+function subtotal(){return cart.reduce(function(s,c){
+  return s+PRODUCTS.filter(function(p){return p.id===c.id})[0].price*c.qty},0)}
+function deliveryCharge(){if(!cart.length)return 0; if(subtotal()>=3000)return 0;
+  return deliveryArea==="inside"?60:120}
+function updateCartCount(){byId("cartCount").textContent=cartCount()}
+
+function openDrawer(step){drawerStep=step||"cart";renderDrawer();
+  byId("drawer").classList.add("on");byId("overlay").classList.add("on");}
+function closeDrawer(){byId("drawer").classList.remove("on");byId("overlay").classList.remove("on");}
+byId("cartOpen").onclick=function(){openDrawer("cart")};
+byId("drawerClose").onclick=closeDrawer;
+byId("overlay").onclick=function(){closeDrawer();closeQV()};
+
+function totalsHtml(){
+  var d=deliveryCharge();
+  return '<div class="tot-row"><span>'+t("subtotal")+'</span><b>'+money(subtotal())+'</b></div>'
+   +'<div class="tot-row"><span>'+t("delivery")+'</span>'+(d===0?'<span class="free">'+t("free")+'</span>':'<b>'+money(d)+'</b>')+'</div>'
+   +'<div class="tot-row grand"><span>'+t("total")+'</span><span>'+money(subtotal()+d)+'</span></div>';
+}
+function renderDrawer(){
+  var body=byId("drawerBody"), foot=byId("drawerFoot"), title=byId("drawerTitle");
+  if(drawerStep==="cart"){
+    title.textContent="🛒 "+t("yourCart")+" ("+cartCount()+")";
+    if(!cart.length){
+      body.innerHTML='<div class="empty"><span class="ic">🛒</span>'+t("emptyCart")+'</div>';
+      foot.innerHTML='<button class="big-btn ghost" type="button" id="contBtn">'+t("continueShop")+'</button>';
+      byId("contBtn").onclick=closeDrawer; return;
+    }
+    body.innerHTML=cart.map(function(c,i){
+      var p=PRODUCTS.filter(function(x){return x.id===c.id})[0];
+      return '<div class="ci"><div class="th" style="background:linear-gradient(140deg,'+p.g[0]+','+p.g[1]+')">'+p.emoji+'</div>'
+       +'<div><h4>'+esc(pname(p))+'</h4><div class="sub">'+t("colour")+": "+t("colours")[c.colour]+" · "+money(p.price)+'</div>'
+       +'<span class="qty"><button type="button" data-dec="'+i+'">−</button><b>'+c.qty+'</b><button type="button" data-inc="'+i+'">+</button></span></div>'
+       +'<div class="ci-right"><span class="p">'+money(p.price*c.qty)+'</span>'
+       +'<button class="rm" type="button" data-rm="'+i+'">'+t("remove")+'</button></div></div>';
+    }).join("")
+    +'<div class="field" style="margin-top:16px"><label>'+t("area")+'</label>'
+    +'<select id="areaSel"><option value="inside"'+(deliveryArea==="inside"?" selected":"")+'>'+t("insideDhaka")+'</option>'
+    +'<option value="outside"'+(deliveryArea==="outside"?" selected":"")+'>'+t("outsideDhaka")+'</option></select>'
+    +'<div class="meta" style="margin-top:6px">🎉 '+t("freeNote")+'</div></div>';
+    foot.innerHTML=totalsHtml()+'<div class="btn-stack"><button class="big-btn" type="button" id="toCheckout">'+t("checkout")+' →</button>'
+      +'<button class="big-btn ghost" type="button" id="contBtn">'+t("continueShop")+'</button></div>';
+    body.querySelectorAll("[data-inc]").forEach(function(b){b.onclick=function(){cart[+b.dataset.inc].qty++;updateCartCount();renderDrawer()}});
+    body.querySelectorAll("[data-dec]").forEach(function(b){b.onclick=function(){var c=cart[+b.dataset.dec];
+      c.qty--; if(c.qty<1)cart.splice(+b.dataset.dec,1); updateCartCount();renderDrawer()}});
+    body.querySelectorAll("[data-rm]").forEach(function(b){b.onclick=function(){cart.splice(+b.dataset.rm,1);updateCartCount();renderDrawer()}});
+    byId("areaSel").onchange=function(){deliveryArea=this.value;renderDrawer()};
+    byId("toCheckout").onclick=function(){drawerStep="checkout";renderDrawer()};
+    byId("contBtn").onclick=closeDrawer;
+  }
+  else if(drawerStep==="checkout"){
+    title.textContent="🧾 "+t("checkoutTitle");
+    body.innerHTML='<form id="coForm">'
+     +'<div class="field"><label>'+t("name")+' *</label><input id="coName" placeholder="'+t("namePh")+'" autocomplete="name"></div>'
+     +'<div class="field"><label>'+t("mobile")+' *</label><input id="coMobile" placeholder="'+t("mobilePh")+'" inputmode="tel" autocomplete="tel"></div>'
+     +'<div class="field"><label>'+t("address")+' *</label><textarea id="coAddress" placeholder="'+t("addressPh")+'"></textarea></div>'
+     +'<div class="field"><label>'+t("area")+'</label><select id="areaSel2">'
+     +'<option value="inside"'+(deliveryArea==="inside"?" selected":"")+'>'+t("insideDhaka")+'</option>'
+     +'<option value="outside"'+(deliveryArea==="outside"?" selected":"")+'>'+t("outsideDhaka")+'</option></select></div>'
+     +'<div class="field"><label>'+t("payment")+' *</label>'
+     +'<label class="pay-opt'+(payMethod==="cod"?" sel":"")+'"><input type="radio" name="payMethod" value="cod"'+(payMethod==="cod"?" checked":"")+'>'
+     +'<span><b>💵 '+t("payCod")+'</b><small>'+t("payCodSub")+'</small></span></label>'
+     +'<label class="pay-opt bkash'+(payMethod==="bkash"?" sel":"")+'"><input type="radio" name="payMethod" value="bkash"'+(payMethod==="bkash"?" checked":"")+'>'
+     +'<span><b><span class="bkash-badge">বিকাশ</span> '+t("payBkash")+'</b><small>'+t("payBkashSub")+'</small></span></label>'
+     +'<div class="bkash-box" id="bkashBox"'+(payMethod==="bkash"?"":" hidden")+'>'
+     +'<p>'+t("bkashSend")+'<br><span class="bkash-num">'+BKASH_NUMBER+'</span>'
+     +'<button class="copy-btn" type="button" id="bkashCopy">'+t("copy")+'</button></p>'
+     +'<p class="meta">'+t("bkashNote")+'</p>'
+     +'<div class="field" style="margin-bottom:0"><label>'+t("trxId")+' *</label>'
+     +'<input id="coTrx" placeholder="'+t("trxPh")+'" autocomplete="off" style="text-transform:uppercase"></div>'
+     +'</div>'
+     +'<label class="pay-opt nagad'+(payMethod==="nagad"?" sel":"")+'"><input type="radio" name="payMethod" value="nagad"'+(payMethod==="nagad"?" checked":"")+'>'
+     +'<span><b><span class="nagad-badge">নগদ</span> '+t("payNagad")+'</b><small>'+t("payNagadSub")+'</small></span></label>'
+     +'<div class="nagad-box" id="nagadBox"'+(payMethod==="nagad"?"":" hidden")+'>'
+     +'<p>'+t("nagadSend")+'<br><span class="nagad-num">'+NAGAD_NUMBER+'</span>'
+     +'<button class="copy-btn nagad" type="button" id="nagadCopy">'+t("copy")+'</button></p>'
+     +'<p class="meta">'+t("nagadNote")+'</p>'
+     +'<div class="field" style="margin-bottom:0"><label>'+t("trxIdNagad")+' *</label>'
+     +'<input id="coTrxNagad" placeholder="'+t("trxPh")+'" autocomplete="off" style="text-transform:uppercase"></div>'
+     +'</div></div>'
+     +'<p class="track-err" id="coErr"></p></form>';
+    foot.innerHTML=totalsHtml()+'<div class="btn-stack"><button class="big-btn" type="button" id="placeBtn">'+t("placeOrder")+'</button>'
+      +'<button class="big-btn ghost" type="button" id="backBtn">'+t("back")+'</button></div>';
+    byId("areaSel2").onchange=function(){deliveryArea=this.value;renderDrawerKeepForm()};
+    body.querySelectorAll('input[name="payMethod"]').forEach(function(r){r.onchange=function(){
+      payMethod=this.value;
+      body.querySelectorAll(".pay-opt").forEach(function(l){
+        l.classList.toggle("sel",l.querySelector("input").value===payMethod)});
+      byId("bkashBox").hidden=payMethod!=="bkash";
+      byId("nagadBox").hidden=payMethod!=="nagad";
+      if(payMethod==="bkash")byId("coTrx").focus();
+      if(payMethod==="nagad")byId("coTrxNagad").focus();
+    }});
+    byId("bkashCopy").onclick=function(){
+      if(navigator.clipboard)navigator.clipboard.writeText(BKASH_NUMBER);
+      toast(t("copied"));};
+    byId("nagadCopy").onclick=function(){
+      if(navigator.clipboard)navigator.clipboard.writeText(NAGAD_NUMBER);
+      toast(t("copiedNagad"));};
+    byId("backBtn").onclick=function(){drawerStep="cart";renderDrawer()};
+    byId("placeBtn").onclick=placeOrder;
+  }
+  else if(drawerStep==="done"&&lastOrder){
+    title.textContent="✅ "+t("orderDone");
+    body.innerHTML='<div class="success"><div class="tick">✓</div><h3 style="margin:0">'+t("orderDone")+'</h3>'
+     +'<p class="meta">'+t("invoiceLbl")+'</p><div class="invoice">'+lastOrder.invoice+'</div>'
+     +'<p>'+esc(lastOrder.name)+" · "+esc(lastOrder.mobile)+'<br>'+t("total")+": <b>"+money(lastOrder.total)+'</b><br>'
+     +t("payment")+": <b>"+payLabel(lastOrder.payment)+'</b>'
+     +(lastOrder.payment!=="cod"?'<br>'+trxLabel(lastOrder.payment)+": <b>"+esc(lastOrder.trxId)+'</b>':'')+'</p>'
+     +'<p class="meta">'+t("keepInvoice")+'</p></div>';
+    foot.innerHTML='<div class="btn-stack">'
+     +'<a class="big-btn green" style="text-align:center;text-decoration:none;display:block" target="_blank" rel="noopener" href="'+lastOrder.wa+'">💬 '+t("sendWa")+'</a>'
+     +'<button class="big-btn ghost" type="button" id="trackThisBtn">📦 '+t("trackThis")+'</button></div>';
+    byId("trackThisBtn").onclick=function(){closeDrawer();
+      byId("trackInvoice").value=lastOrder.invoice;byId("trackMobile").value=lastOrder.mobile;
+      byId("tracking").scrollIntoView({behavior:"smooth"});doTrack();};
+  }
+}
+function renderDrawerKeepForm(){
+  var n=byId("coName").value,m=byId("coMobile").value,a=byId("coAddress").value,
+      x=byId("coTrx")?byId("coTrx").value:"",
+      y=byId("coTrxNagad")?byId("coTrxNagad").value:"";
+  renderDrawer();byId("coName").value=n;byId("coMobile").value=m;byId("coAddress").value=a;
+  if(byId("coTrx"))byId("coTrx").value=x;
+  if(byId("coTrxNagad"))byId("coTrxNagad").value=y;
+}
+function orderSummaryText(o){
+  var lines=["🛒 Mobarak Gadget Shop — "+t("orderFor")+" "+o.invoice,"",
+    t("name")+": "+o.name,t("mobile")+": "+o.mobile,t("address")+": "+o.address,""];
+  o.items.forEach(function(it){lines.push("• "+it.name+" ("+it.colour+") x"+it.qty+" = "+money(it.price*it.qty))});
+  lines.push("",t("subtotal")+": "+money(o.subtotal),t("delivery")+": "+(o.delivery?money(o.delivery):t("free")),
+    t("total")+": "+money(o.total),"",
+    t("payment")+": "+payLabel(o.payment));
+  if(o.payment!=="cod")lines.push(trxLabel(o.payment)+": "+o.trxId);
+  return lines.join("\n");
+}
+function placeOrder(){
+  var name=byId("coName").value.trim(), mobile=byId("coMobile").value.trim(),
+      address=byId("coAddress").value.trim(), digits=mobile.replace(/\D/g,"");
+  var trxInput=payMethod==="nagad"?byId("coTrxNagad"):byId("coTrx");
+  var trxId=trxInput?trxInput.value.trim().toUpperCase():"";
+  if(!name||digits.length<9||!address){byId("coErr").textContent=t("fillAll");return}
+  if(payMethod!=="cod"&&!trxId){
+    byId("coErr").textContent=payMethod==="nagad"?t("trxRequiredNagad"):t("trxRequired");
+    if(trxInput)trxInput.focus();return}
+  var invoice="MG-"+Math.floor(100000+Math.random()*900000);
+  var items=cart.map(function(c){var p=PRODUCTS.filter(function(x){return x.id===c.id})[0];
+    return{name:pname(p),colour:t("colours")[c.colour],qty:c.qty,price:p.price}});
+  var o={invoice:invoice,name:name,mobile:mobile,address:address,items:items,
+    payment:payMethod,trxId:payMethod!=="cod"?trxId:"",
+    subtotal:subtotal(),delivery:deliveryCharge(),total:subtotal()+deliveryCharge(),
+    status:0,date:new Date().toLocaleDateString(lang==="bn"?"bn-BD":"en-GB")};
+  var text=orderSummaryText(o);
+  o.wa="https://wa.me/966572403022?text="+encodeURIComponent(text);
+  orders[invoice]=o; lastOrder=o;
+  cart=[];updateCartCount();drawerStep="done";renderDrawer();
+}
+
+/* quick view */
+var qvColour=0,qvQty=1,qvId=null;
+function openQV(id){
+  qvId=id;qvColour=0;qvQty=1;
+  var p=PRODUCTS.filter(function(x){return x.id===id})[0];
+  var off=Math.round((1-p.price/p.old)*100);
+  var swCols=["#1c1c1e","#f2f2f2","#2563eb","#dc2626"];
+  byId("qvCard").innerHTML='<button class="x" type="button" id="qvClose" aria-label="Close">✕</button>'
+   +'<div class="th" style="background:linear-gradient(140deg,'+p.g[0]+','+p.g[1]+')"><span class="off">-'+off+"% "+t("off")+"</span>"+p.emoji+'</div>'
+   +'<div class="qv-body"><h2>'+esc(pname(p))+'</h2>'
+   +'<div class="meta"><span class="star">★</span> '+p.rating+" · "+p.sold.toLocaleString("en-IN")+" "+t("sold")+'</div>'
+   +'<div class="prices"><span class="price" style="font-size:1.5rem">'+money(p.price)+'</span><span class="old">'+money(p.old)+'</span></div>'
+   +'<div class="lbl">'+t("colour")+': <span id="qvColourName">'+t("colours")[0]+'</span></div>'
+   +'<div class="swatches">'+swCols.map(function(c,i){
+      return '<button type="button" class="sw'+(i===0?" on":"")+'" data-sw="'+i+'" style="background:'+c+'" aria-label="'+t("colours")[i]+'"></button>'}).join("")+'</div>'
+   +'<div class="lbl">'+t("qty")+'</div>'
+   +'<span class="qty"><button type="button" id="qvDec">−</button><b id="qvQty">1</b><button type="button" id="qvInc">+</button></span>'
+   +'<div class="btn-stack"><button class="big-btn" type="button" id="qvBuy">'+t("buyNow")+'</button>'
+   +'<button class="big-btn ghost" type="button" id="qvAdd">'+t("addCart")+'</button></div>'
+   +'<p class="meta" style="margin-top:12px">💵 '+t("cod")+'</p></div>';
+  byId("qvModal").classList.add("on");byId("overlay").classList.add("on");
+  byId("qvClose").onclick=closeQV;
+  document.querySelectorAll("[data-sw]").forEach(function(b){b.onclick=function(){
+    qvColour=+b.dataset.sw;
+    document.querySelectorAll("[data-sw]").forEach(function(x){x.classList.toggle("on",+x.dataset.sw===qvColour)});
+    byId("qvColourName").textContent=t("colours")[qvColour];}});
+  byId("qvInc").onclick=function(){qvQty++;byId("qvQty").textContent=qvQty};
+  byId("qvDec").onclick=function(){if(qvQty>1)qvQty--;byId("qvQty").textContent=qvQty};
+  byId("qvAdd").onclick=function(){addToCart(qvId,qvColour,qvQty);closeQV();toast(t("added"))};
+  byId("qvBuy").onclick=function(){addToCart(qvId,qvColour,qvQty);closeQV();openDrawer("cart")};
+}
+function closeQV(){byId("qvModal").classList.remove("on");
+  if(!byId("drawer").classList.contains("on"))byId("overlay").classList.remove("on");}
+byId("qvModal").addEventListener("click",function(e){if(e.target===this)closeQV()});
+
+/* tracking */
+function doTrack(){
+  var inv=byId("trackInvoice").value.trim().toUpperCase();
+  var mob=byId("trackMobile").value.replace(/\D/g,"");
+  var o=orders[inv], out=byId("trackOut");
+  if(!o||o.mobile.replace(/\D/g,"").slice(-9)!==mob.slice(-9)||mob.length<9){
+    out.innerHTML='<p class="track-err">'+t("notFound")+'</p>';return;
+  }
+  var steps=t("steps").map(function(s,i){
+    return '<div class="step'+(i<=o.status?" done":"")+'">'+s+'</div>'}).join("");
+  out.innerHTML='<div class="steps">'+steps+'</div><div class="track-info">'
+   +"🧾 <b>"+o.invoice+"</b> · "+esc(o.name)+"<br>"
+   +o.items.map(function(it){return "• "+esc(it.name)+" ("+esc(it.colour)+") x"+it.qty}).join("<br>")
+   +"<br>"+t("total")+": <b>"+money(o.total)+"</b> · "+t("date")+": "+o.date
+   +"<br>"+t("payment")+": <b>"+payLabel(o.payment)+"</b>"
+   +(o.payment!=="cod"?" · "+trxLabel(o.payment)+": <b>"+esc(o.trxId)+"</b>":"")
+   +"<br>"+t("status")+": <b>"+t("steps")[o.status]+"</b></div>";
+}
+byId("trackForm").addEventListener("submit",function(e){e.preventDefault();doTrack()});
+
+/* toast, lang, theme */
+var toastTimer=null;
+function toast(msg){var el=byId("toast");el.textContent=msg;el.classList.add("on");
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.classList.remove("on")},2200);}
+function applyLang(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll("[data-t]").forEach(function(el){el.textContent=t(el.dataset.t)});
+  document.querySelectorAll("[data-tph]").forEach(function(el){el.placeholder=t(el.dataset.tph)});
+  byId("langBtn").textContent=lang==="bn"?"EN":"বাংলা";
+  renderHero();renderNav();renderSections();
+  if(byId("drawer").classList.contains("on")&&drawerStep!=="checkout")renderDrawer();
+  if(byId("trackOut").innerHTML&&byId("trackInvoice").value)doTrack();
+}
+byId("langBtn").onclick=function(){lang=lang==="bn"?"en":"bn";applyLang()};
+function setTheme(dark){document.documentElement.dataset.theme=dark?"dark":"light";
+  byId("themeBtn").textContent=dark?"☀️":"🌙";}
+setTheme(window.matchMedia("(prefers-color-scheme: dark)").matches);
+byId("themeBtn").onclick=function(){
+  setTheme(document.documentElement.dataset.theme!=="dark")};
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeDrawer();closeQV()}});
+
+byId("year").textContent=new Date().getFullYear();
+applyLang();restartSlides();updateCartCount();
+</script>
+</body>
+</html>
